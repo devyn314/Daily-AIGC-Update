@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AIGC技术动态追踪 - 每日更新</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            line-height: 1.6;
+            color: #333;
+            background-color: #f5f5f5;
+            padding: 20px;
+        }
+        
+        .container {
+            max-width: 800px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 10px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            overflow: hidden;
+        }
+        
+        .header {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 30px 20px;
+            text-align: center;
+        }
+        
+        .header h1 {
+            font-size: 2.2em;
+            margin-bottom: 10px;
+        }
+        
+        .header .subtitle {
+            opacity: 0.9;
+            font-size: 1.1em;
+        }
+        
+        .stats {
+            background: #f8f9fa;
+            padding: 15px 20px;
+            border-bottom: 1px solid #e9ecef;
+            font-size: 0.9em;
+            color: #6c757d;
+        }
+        
+        .content-list {
+            padding: 0;
+        }
+        
+        .item {
+            padding: 20px;
+            border-bottom: 1px solid #e9ecef;
+            transition: background-color 0.2s;
+        }
+        
+        .item:hover {
+            background-color: #f8f9fa;
+        }
+        
+        .item:last-child {
+            border-bottom: none;
+        }
+        
+        .item-title {
+            font-size: 1.2em;
+            font-weight: 600;
+            margin-bottom: 8px;
+            line-height: 1.4;
+        }
+        
+        .item-title a {
+            color: #212529;
+            text-decoration: none;
+        }
+        
+        .item-title a:hover {
+            color: #0056b3;
+            text-decoration: underline;
+        }
+        
+        .item-meta {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-size: 0.85em;
+            color: #6c757d;
+            margin-bottom: 8px;
+        }
+        
+        .item-source {
+            background: #e9ecef;
+            padding: 2px 8px;
+            border-radius: 12px;
+            font-weight: 500;
+        }
+        
+        .item-summary {
+            color: #495057;
+            font-size: 0.95em;
+            line-height: 1.5;
+        }
+        
+        .footer {
+            text-align: center;
+            padding: 20px;
+            color: #6c757d;
+            font-size: 0.9em;
+            border-top: 1px solid #e9ecef;
+        }
+        
+        .empty-state {
+            padding: 40px 20px;
+            text-align: center;
+            color: #6c757d;
+        }
+        
+        @media (max-width: 600px) {
+            body {
+                padding: 10px;
+            }
+            
+            .header h1 {
+                font-size: 1.8em;
+            }
+            
+            .item-meta {
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 5px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>🚀 AIGC技术动态追踪</h1>
+            <div class="subtitle">每日更新的生成式AI技术前沿资讯</div>
+        </div>
+        
+        <div class="stats">
+            今日更新 {{ total_count }} 条内容 • 最后更新: {{ generated_time }}
+        </div>
+        
+        <div class="content-list">
+            {% if items %}
+                {% for item in items %}
+                <div class="item">
+                    <div class="item-title">
+                        <a href="{{ item.link }}" target="_blank" rel="noopener">{{ item.title }}</a>
+                    </div>
+                    <div class="item-meta">
+                        <span class="item-source">{{ item.source }}</span>
+                        {% if item.published %}
+                        <span class="item-date">{{ item.published }}</span>
+                        {% endif %}
+                    </div>
+                    {% if item.summary %}
+                    <div class="item-summary">{{ item.summary }}</div>
+                    {% endif %}
+                </div>
+                {% endfor %}
+            {% else %}
+                <div class="empty-state">
+                    <h3>今日暂无更新</h3>
+                    <p>请稍后再来查看最新AIGC技术动态</p>
+                </div>
+            {% endif %}
+        </div>
+        
+        <div class="footer">
+            <p>🤖 由AIGC智能体自动生成 • 数据来源于多个技术媒体和社区</p>
+        </div>
+    </div>
+</body>
+</html>
