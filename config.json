@@ -1,0 +1,34 @@
+{
+  "sources": [
+    {
+      "name": "机器之心",
+      "url": "https://www.jiqizhixin.com/",
+      "type": "rss",
+      "rss_url": "https://www.jiqizhixin.com/rss"
+    },
+    {
+      "name": "Hacker News AI",
+      "url": "https://news.ycombinator.com/",
+      "type": "api",
+      "api_url": "https://hn.algolia.com/api/v1/search?tags=story&query=ai&hitsPerPage=10"
+    },
+    {
+      "name": "AI News",
+      "url": "https://artificialintelligence-news.com/",
+      "type": "web",
+      "selectors": {
+        "container": ".tdb_category_loop .tdb-block-inner",
+        "title": ".entry-title a",
+        "link": ".entry-title a",
+        "date": ".entry-date"
+      }
+    }
+  ],
+  "keywords": [
+    "AIGC", "生成式AI", "大语言模型", "LLM", "多模态",
+    "扩散模型", "Stable Diffusion", "DALL-E", "GPT",
+    "机器学习", "深度学习", "transformer", "计算机视觉"
+  ],
+  "max_items": 10,
+  "output_file": "index.html"
+}
